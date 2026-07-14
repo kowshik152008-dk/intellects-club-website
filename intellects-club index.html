@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intellects Club — SRM Ramapuram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800;900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  :root{
+    --bg:#07060D;
+    --pink:#F0459B;
+    --purple:#A64BE8;
+    --blue:#5B5BFF;
+    --gradient:linear-gradient(135deg,#F0459B 0%,#A64BE8 50%,#5B5BFF 100%);
+    --text:#F5F3FA;
+    --text-dim:#948FA8;
+    --glass:rgba(255,255,255,0.035);
+    --glass-border:rgba(255,255,255,0.10);
+    --card:#0F0D18;
+  }
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;position:relative;}
+  h1,h2,h3{font-family:'Unbounded',sans-serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+  .gradient-text{background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .glass{background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(16px);border-radius:18px;}
+
+  /* starfield */
+  #stars{position:fixed;inset:0;z-index:-2;}
+  .star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 3.5s ease-in-out infinite;}
+  @keyframes twinkle{0%,100%{opacity:0.15;}50%{opacity:0.9;}}
+
+  /* floating outline shapes */
+  .shape{position:fixed;border:1px solid rgba(240,69,155,0.35);z-index:-1;pointer-events:none;}
+  .shape.sq{width:60px;height:60px;top:14%;left:6%;transform:rotate(20deg);animation:drift1 16s ease-in-out infinite;}
+  .shape.circ{width:90px;height:90px;border-radius:50%;border-color:rgba(91,91,255,0.35);top:60%;right:8%;animation:drift2 20s ease-in-out infinite;}
+  @keyframes drift1{0%,100%{transform:translateY(0) rotate(20deg);}50%{transform:translateY(30px) rotate(50deg);}}
+  @keyframes drift2{0%,100%{transform:translateY(0);}50%{transform:translateY(-40px);}}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;padding:18px 0;background:rgba(7,6,13,0.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--glass-border);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;}
+  .brand{font-family:'Unbounded';font-weight:700;font-size:1rem;display:flex;align-items:center;gap:9px;}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--gradient);}
+  .navpills{display:flex;gap:4px;background:var(--glass);border:1px solid var(--glass-border);padding:5px;border-radius:999px;font-size:0.82rem;}
+  .navpills a{padding:8px 16px;border-radius:999px;color:var(--text-dim);transition:all 0.2s;}
+  .navpills a.active,.navpills a:hover{background:var(--gradient);color:#fff;}
+  .join-btn{background:var(--gradient);padding:10px 20px;border-radius:999px;font-weight:600;font-size:0.85rem;display:inline-flex;align-items:center;gap:7px;}
+  .navtoggle{display:none;}
+  @media(max-width:820px){.navpills{display:none;}.navtoggle{display:block;background:none;border:1px solid var(--glass-border);color:#fff;width:36px;height:36px;border-radius:8px;}}
+
+  /* HERO */
+  .hero{padding:90px 0 60px;text-align:center;}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono';font-size:0.75rem;color:var(--pink);border:1px solid var(--glass-border);padding:7px 16px;border-radius:999px;margin-bottom:26px;}
+  .eyebrow .d{width:6px;height:6px;border-radius:50%;background:var(--pink);}
+  .hero h1{font-size:clamp(2.6rem,8vw,4.6rem);font-weight:800;line-height:1.05;}
+  .hero h1 .line2{background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p{color:var(--text-dim);max-width:520px;margin:24px auto 0;line-height:1.6;font-size:1.05rem;}
+
+  .quick-label{font-family:'IBM Plex Mono';font-size:0.75rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.1em;margin:44px 0 16px;}
+  .quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:left;}
+  .quick-grid .qcard{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;transition:transform 0.25s ease;}
+  .quick-grid .qcard:hover{transform:translateY(-3px);border-color:var(--pink);}
+  .quick-grid .qcard span.lbl{font-weight:600;font-size:0.88rem;}
+  .quick-grid .qcard .arrow{color:var(--pink);}
+  @media(max-width:820px){.quick-grid{grid-template-columns:repeat(2,1fr);}}
+
+  /* SECTION */
+  .section{padding:90px 0;}
+  .section-tag{font-family:'IBM Plex Mono';font-size:0.75rem;color:var(--pink);text-transform:uppercase;letter-spacing:0.14em;margin-bottom:14px;display:inline-flex;align-items:center;gap:8px;}
+  .section h2{font-size:clamp(1.9rem,4.5vw,2.7rem);font-weight:700;margin-bottom:16px;}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:40px;align-items:start;}
+  .about-grid > p{color:var(--text-dim);line-height:1.75;margin-bottom:14px;}
+  .mv-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px;}
+  .mv-cards .mv{padding:20px;}
+  .mv-cards h4{font-size:0.95rem;margin-bottom:10px;}
+  .mv-cards ul{list-style:none;color:var(--text-dim);font-size:0.85rem;line-height:1.6;}
+  .mv-cards li::before{content:"◦ ";color:var(--pink);}
+  .glow-panel{
+    border-radius:20px;padding:40px 24px;min-height:220px;
+    background:radial-gradient(circle at 30% 30%, rgba(240,69,155,0.35), transparent 60%),
+               radial-gradient(circle at 70% 70%, rgba(91,91,255,0.3), transparent 60%),
+               var(--card);
+    border:1px solid var(--glass-border);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  }
+  .glow-panel .diamond{width:70px;height:70px;background:var(--gradient);clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);margin-bottom:18px;box-shadow:0 0 50px rgba(240,69,155,0.4);animation:spin 10s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .glow-panel .cap{font-family:'IBM Plex Mono';font-size:0.75rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.1em;}
+  .values-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
+  .values-row span{font-family:'IBM Plex Mono';font-size:0.75rem;padding:9px 15px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-border);color:var(--text-dim);}
+
+  /* ACTIVITIES split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+  .split ul{list-style:none;margin-top:20px;}
+  .split li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--glass-border);color:var(--text-dim);font-size:0.95rem;}
+  .split li:first-child{border-top:none;}
+  .split li::before{content:"→";color:var(--pink);}
+  .code-panel{padding:20px;font-family:'IBM Plex Mono';font-size:0.72rem;line-height:1.7;color:#8b93a8;border-radius:16px;background:#0B0A13;border:1px solid var(--glass-border);overflow:hidden;}
+  .code-panel .k{color:#F0459B;} .code-panel .s{color:#5B5BFF;} .code-panel .c{color:#4a5164;}
+
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px;}
+  .why-grid .wc{padding:22px 16px;text-align:center;}
+  .why-grid .wc .ic{width:38px;height:38px;border-radius:10px;background:var(--gradient);margin:0 auto 12px;}
+  .why-grid .wc span{font-size:0.85rem;font-weight:600;}
+  @media(max-width:820px){.split{grid-template-columns:1fr;}.why-grid{grid-template-columns:1fr 1fr;}}
+
+  /* TEAM - poster cards */
+  .team-group{margin-bottom:44px;}
+  .team-group h3{font-size:1rem;color:var(--text-dim);font-weight:500;margin-bottom:16px;font-family:'IBM Plex Mono';text-transform:uppercase;letter-spacing:0.08em;}
+  .poster-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;}
+  .poster{
+    position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;
+    border:1px solid var(--glass-border);display:flex;align-items:flex-end;padding:14px;
+  }
+  .poster::before{
+    content:attr(data-role);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:'Unbounded';font-weight:800;font-size:2.4rem;color:rgba(255,255,255,0.06);
+    text-transform:uppercase;letter-spacing:-0.02em;text-align:center;line-height:0.95;padding:0 6px;
+  }
+  .poster.p1{background:linear-gradient(160deg,#3a1240,#0F0D18 70%);}
+  .poster.p2{background:linear-gradient(160deg,#1a1740,#0F0D18 70%);}
+  .poster.p3{background:linear-gradient(160deg,#401235,#0F0D18 70%);}
+  .poster.p4{background:linear-gradient(160deg,#122840,#0F0D18 70%);}
+  .ribbon{position:absolute;top:12px;left:12px;font-family:'IBM Plex Mono';font-size:0.6rem;text-transform:uppercase;letter-spacing:0.06em;padding:4px 10px;border-radius:999px;background:var(--gradient);z-index:2;}
+  .poster .info{position:relative;z-index:2;}
+  .poster .name{font-weight:700;font-size:0.95rem;}
+  .poster .role2{font-family:'IBM Plex Mono';font-size:0.62rem;color:var(--text-dim);text-transform:uppercase;margin-top:2px;}
+  .advisor-note{margin-top:10px;font-family:'IBM Plex Mono';font-size:0.8rem;color:var(--text-dim);}
+  .advisor-note b{color:var(--pink);}
+
+  /* FAQ accordion */
+  .faq-item{border-top:1px solid var(--glass-border);}
+  .faq-item:last-child{border-bottom:1px solid var(--glass-border);}
+  .faq-q{display:flex;justify-content:space-between;align-items:center;padding:20px 4px;cursor:pointer;font-weight:600;font-size:0.98rem;}
+  .faq-q .plus{color:var(--pink);font-size:1.2rem;transition:transform 0.25s ease;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height 0.35s ease;color:var(--text-dim);font-size:0.9rem;line-height:1.6;}
+  .faq-item.open .faq-a{max-height:200px;padding-bottom:18px;}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .cc{padding:20px;}
+  .cc .ic-lbl{font-family:'IBM Plex Mono';font-size:0.68rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;}
+  .cc .val{font-weight:600;font-size:0.95rem;color:var(--pink);}
+  .message-box{padding:26px;}
+  .message-box input,.message-box textarea{
+    width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);border-radius:10px;
+    padding:12px 14px;color:var(--text);font-family:'Inter';font-size:0.88rem;margin-top:6px;margin-bottom:16px;
+  }
+  .message-box label{font-family:'IBM Plex Mono';font-size:0.68rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.06em;}
+  .message-box button{width:100%;padding:13px;border:none;border-radius:10px;background:var(--gradient);color:#fff;font-weight:600;cursor:pointer;font-size:0.92rem;}
+  @media(max-width:820px){.contact-grid,.about-grid,.mv-cards{grid-template-columns:1fr;}}
+
+  footer{padding:40px 0;text-align:center;color:var(--text-dim);font-size:0.78rem;font-family:'IBM Plex Mono';border-top:1px solid var(--glass-border);}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity 0.6s ease, transform 0.6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<div class="shape sq"></div>
+<div class="shape circ"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>IntellectsClub</div>
+    <div class="navpills">
+      <a href="#hero" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#activities">Activities</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="d"></span>SRM IST Ramapuram — Technical Club</div>
+    <h1>INNOVATE. BUILD.<br><span class="line2">INSPIRE.</span></h1>
+    <p>Empowering students through innovation, technology, leadership, and collaboration — one breakthrough at a time.</p>
+
+    <div class="quick-label">Quick Access</div>
+    <div class="quick-grid">
+      <div class="qcard glass"><span class="lbl">About Club</span><span class="arrow">→</span></div>
+      <div class="qcard glass"><span class="lbl">Club Activities</span><span class="arrow">→</span></div>
+      <div class="qcard glass"><span class="lbl">Leadership Team</span><span class="arrow">→</span></div>
+      <div class="qcard glass"><span class="lbl">Our Domains</span><span class="arrow">→</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="about-grid reveal">
+      <div>
+        <div class="section-tag">Who We Are</div>
+        <h2>Discover the <span class="gradient-text">Intellects Club</span></h2>
+        <p>Intellects Club is one of the leading student communities at SRM Institute of Science and Technology, Ramapuram. We provide a platform where students collaborate on technical projects, organize events, and develop leadership skills while building a strong campus community.</p>
+        <div class="mv-cards">
+          <div class="mv glass">
+            <h4>🎯 Mission</h4>
+            <ul>
+              <li>Promote technical innovation</li>
+              <li>Encourage project-based learning</li>
+              <li>Organize workshops &amp; competitions</li>
+            </ul>
+          </div>
+          <div class="mv glass">
+            <h4>👁 Vision</h4>
+            <ul>
+              <li>Become SRM Ramapuram's most innovative student community</li>
+              <li>Inspire creativity and technical excellence</li>
+            </ul>
+          </div>
+        </div>
+        <div class="values-row">
+          <span>Innovation</span><span>Collaboration</span><span>Leadership</span><span>Integrity</span><span>Community</span><span>Growth</span>
+        </div>
+      </div>
+      <div class="glow-panel">
+        <div class="diamond"></div>
+        <div class="cap">Revamping Tech, one build at a time</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="activities">
+  <div class="wrap">
+    <div class="split reveal">
+      <div>
+        <div class="section-tag">Programs</div>
+        <h2>Club Activities &amp; Programs</h2>
+        <ul>
+          <li>Weekly technical workshops &amp; skill-building sessions</li>
+          <li>Collaborative project teams and open builds</li>
+          <li>Coding battles and prompt-engineering challenges</li>
+          <li>Guest sessions with industry professionals</li>
+        </ul>
+      </div>
+      <div class="code-panel">
+        <div><span class="c">// intellects_club.config</span></div>
+        <div><span class="k">const</span> club = {</div>
+        <div>&nbsp;&nbsp;domains: [<span class="s">"Technical"</span>, <span class="s">"AI/ML"</span>,</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"Creative"</span>, <span class="s">"Events"</span>, <span class="s">"Social"</span>],</div>
+        <div>&nbsp;&nbsp;members: <span class="s">12</span>,</div>
+        <div>&nbsp;&nbsp;status: <span class="s">"shipping"</span></div>
+        <div>};</div>
+      </div>
+    </div>
+
+    <div class="section-tag" style="margin-top:70px;">Benefits</div>
+    <h2>Why Join Intellects Club?</h2>
+    <div class="why-grid reveal">
+      <div class="wc glass"><div class="ic"></div><span>Build Real Projects</span></div>
+      <div class="wc glass"><div class="ic"></div><span>Learn New Tech</span></div>
+      <div class="wc glass"><div class="ic"></div><span>Leadership Roles</span></div>
+      <div class="wc glass"><div class="ic"></div><span>Networking</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="team">
+  <div class="wrap">
+    <div class="section-tag reveal">Leadership</div>
+    <h2 class="reveal">Meet the Team</h2>
+
+    <div class="team-group reveal">
+      <h3>Core Team</h3>
+      <div class="poster-grid">
+        <div class="poster p1" data-role="President"><div class="ribbon">President</div><div class="info"><div class="name">Karthik S</div><div class="role2">President</div></div></div>
+        <div class="poster p2" data-role="Vice"><div class="ribbon">Vice</div><div class="info"><div class="name">Mayank</div><div class="role2">Vice President</div></div></div>
+        <div class="poster p3" data-role="Secretary"><div class="ribbon">Secretary</div><div class="info"><div class="name">Krishna Kar</div><div class="role2">Secretary</div></div></div>
+        <div class="poster p4" data-role="Vice"><div class="ribbon">Vice</div><div class="info"><div class="name">Darshan S</div><div class="role2">Vice Secretary</div></div></div>
+      </div>
+    </div>
+
+    <div class="team-group reveal">
+      <h3>Technical Team</h3>
+      <div class="poster-grid">
+        <div class="poster p2" data-role="Lead"><div class="ribbon">Lead</div><div class="info"><div class="name">Akansha</div><div class="role2">Technical Lead</div></div></div>
+        <div class="poster p2" data-role="Co-Lead"><div class="ribbon">Co-Lead</div><div class="info"><div class="name">Hari Supriya</div><div class="role2">Technical Co-Lead</div></div></div>
+      </div>
+    </div>
+
+    <div class="team-group reveal">
+      <h3>Creative Team</h3>
+      <div class="poster-grid">
+        <div class="poster p3" data-role="Lead"><div class="ribbon">Lead</div><div class="info"><div class="name">Tanishqa</div><div class="role2">Creative Lead</div></div></div>
+        <div class="poster p3" data-role="Co-Lead"><div class="ribbon">Co-Lead</div><div class="info"><div class="name">Nilesh</div><div class="role2">Creative Co-Lead</div></div></div>
+      </div>
+    </div>
+
+    <div class="team-group reveal">
+      <h3>Management Team</h3>
+      <div class="poster-grid">
+        <div class="poster p1" data-role="Lead"><div class="ribbon">Lead</div><div class="info"><div class="name">Girishma</div><div class="role2">Management Lead</div></div></div>
+        <div class="poster p1" data-role="Co-Lead"><div class="ribbon">Co-Lead</div><div class="info"><div class="name">Jai Karthick</div><div class="role2">Management Co-Lead</div></div></div>
+      </div>
+    </div>
+
+    <div class="team-group reveal">
+      <h3>Social Media Team</h3>
+      <div class="poster-grid">
+        <div class="poster p4" data-role="Lead"><div class="ribbon">Lead</div><div class="info"><div class="name">Yogesh</div><div class="role2">Social Media Lead</div></div></div>
+        <div class="poster p4" data-role="Co-Lead"><div class="ribbon">Co-Lead</div><div class="info"><div class="name">Arpit</div><div class="role2">Social Media Co-Lead</div></div></div>
+      </div>
+    </div>
+
+    <div class="advisor-note reveal">Faculty Advisor — <b>Prof. Daphne</b></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-tag reveal">FAQ</div>
+    <h2 class="reveal">Common Questions</h2>
+    <div class="reveal" id="faqList">
+      <div class="faq-item">
+        <div class="faq-q">How can I become a member? <span class="plus">+</span></div>
+        <div class="faq-a">Reach out via our Instagram or LinkedIn, or fill out the contact form below — new members are onboarded every semester.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Which domains can I join? <span class="plus">+</span></div>
+        <div class="faq-a">Technical &amp; Innovation, AI/ML, Event Management, Creative, or Social Media &amp; Content — pick whichever fits your interest.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do I need coding experience? <span class="plus">+</span></div>
+        <div class="faq-a">No — domains like Creative, Event Management, and Social Media don't require coding at all. Technical and AI/ML domains welcome beginners too.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How are events announced? <span class="plus">+</span></div>
+        <div class="faq-a">All events and workshops are announced on our Instagram and LinkedIn pages first.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="section-tag reveal">Get In Touch</div>
+    <h2 class="reveal">Let's Connect</h2>
+    <div class="contact-grid reveal" style="margin-top:24px;">
+      <div>
+        <div class="contact-grid" style="margin-bottom:14px;">
+          <div class="cc glass"><div class="ic-lbl">Instagram</div><div class="val">@intellects_srmramapuram</div></div>
+          <div class="cc glass"><div class="ic-lbl">LinkedIn</div><div class="val">Intellects Club SRM</div></div>
+        </div>
+        <div class="cc glass">
+          <div class="ic-lbl">Location</div>
+          <div class="val" style="font-size:0.9rem;">SRM IST, Ramapuram, Chennai — 600089</div>
+        </div>
+      </div>
+      <div class="message-box glass">
+        <label>Your Name</label>
+        <input type="text" placeholder="e.g. Arjun Sharma">
+        <label>Email Address</label>
+        <input type="email" placeholder="arjun@example.com">
+        <label>Message</label>
+        <textarea rows="3" placeholder="Tell us what's on your mind..."></textarea>
+        <button type="button">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Intellects Club · SRM Institute of Science &amp; Technology, Ramapuram</footer>
+
+<script>
+  // starfield
+  const starsEl = document.getElementById('stars');
+  for(let i=0;i<70;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    const size = Math.random()*2+1;
+    s.style.width=size+'px'; s.style.height=size+'px';
+    s.style.top=Math.random()*100+'%'; s.style.left=Math.random()*100+'%';
+    s.style.animationDelay=(Math.random()*3.5)+'s';
+    starsEl.appendChild(s);
+  }
+
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.1});
+  revealEls.forEach(el=>io.observe(el));
+
+  // faq accordion
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    item.querySelector('.faq-q').addEventListener('click',()=>{
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+      if(!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // nav pill active state
+  const navLinks = document.querySelectorAll('.navpills a');
+  const secs = ['hero','about','activities','team','contact'].map(id=>document.getElementById(id));
+  const ioNav = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        navLinks.forEach(l=>l.classList.remove('active'));
+        const match = document.querySelector('.navpills a[href="#'+e.target.id+'"]');
+        if(match) match.classList.add('active');
+      }
+    });
+  },{threshold:0.5});
+  secs.forEach(s=>s && ioNav.observe(s));
+</script>
+
+</body>
+</html>
